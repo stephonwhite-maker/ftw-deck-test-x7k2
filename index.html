@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORTHEWHEN · Creative That Moves</title>
+<meta name="description" content="FORTHEWHEN is a St. Louis creative agency turning brands into things people actually feel.">
+<meta property="og:title" content="FORTHEWHEN · Creative That Moves">
+<meta property="og:description" content="A St. Louis creative agency turning brands into things people actually feel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BRAND TOKENS — FORTHEWHEN test deck
+   ============================================================ */
+:root {
+  --bg: #0d0d0f;            /* near-black slide background */
+  --ink: #f4f1ea;          /* warm off-white text */
+  --muted: #8f8d97;        /* secondary text, captions, counters */
+  --accent: #ff3b2e;       /* electric red: highlights, rules, progress */
+  --surface: #17171b;      /* cards, panels, quote blocks */
+  --line: #2a2a31;         /* hairlines, borders */
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius: 10px;
+  --pad: clamp(1.5rem, 5vw, 5rem);   /* slide padding */
+}
+
+/* ============================================================
+   ENGINE — normally no need to edit below this line for branding.
+   ============================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.deck { position: fixed; inset: 0; }
+
+.slide {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--pad);
+  opacity: 0; visibility: hidden;
+  transform: translateX(24px);
+  transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s;
+}
+.slide.active {
+  opacity: 1; visibility: visible;
+  transform: translateX(0);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.slide.exit-left { transform: translateX(-24px); }
+
+/* ---------- Type scale ---------- */
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 7vw, 5.5rem); line-height: 1.02; letter-spacing: -0.02em; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.8rem, 4.5vw, 3.4rem); line-height: 1.08; letter-spacing: -0.015em; margin-bottom: .6em; }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.15rem, 2.2vw, 1.5rem); margin-bottom: .4em; }
+p, li { font-size: clamp(1rem, 1.9vw, 1.35rem); line-height: 1.55; max-width: 60ch; }
+p + p { margin-top: .8em; }
+ul, ol { margin: .6em 0 0 1.2em; }
+li + li { margin-top: .5em; }
+strong { color: var(--accent); font-weight: 600; }
+a { color: var(--accent); }
+
+.eyebrow {
+  font-family: var(--font-mono); font-size: clamp(.7rem, 1.3vw, .85rem);
+  text-transform: uppercase; letter-spacing: .18em; color: var(--accent);
+  margin-bottom: 1.2em;
+}
+.muted { color: var(--muted); }
+.big-stat { font-family: var(--font-display); font-weight: 700; font-size: clamp(4rem, 14vw, 11rem); line-height: 1; color: var(--accent); }
+.stat-label { font-size: clamp(1rem, 2vw, 1.4rem); color: var(--muted); margin-top: .4em; }
+
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+@media (max-width: 720px) { .columns { grid-template-columns: 1fr; } }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1rem, 2.5vw, 2rem); }
+
+blockquote { border-left: 3px solid var(--accent); padding-left: 1.2em; font-size: clamp(1.3rem, 3vw, 2.2rem); line-height: 1.35; font-style: italic; max-width: 28ch; }
+blockquote footer { font-style: normal; font-size: clamp(.9rem, 1.6vw, 1.1rem); color: var(--muted); margin-top: 1em; }
+
+figure.full-image { position: absolute; inset: 0; }
+figure.full-image img { width: 100%; height: 100%; object-fit: cover; }
+figure.full-image figcaption {
+  position: absolute; left: var(--pad); bottom: var(--pad);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  padding: .8em 1.1em; border-radius: var(--radius);
+  font-size: clamp(.9rem, 1.6vw, 1.15rem);
+}
+
+/* ---------- Signature device: thick accent rule under the title ---------- */
+.accent-rule { width: clamp(64px, 12vw, 140px); height: 6px; background: var(--accent); margin: 1.4em 0 0; border-radius: 99px; }
+
+/* ---------- Chrome ---------- */
+.progress { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--accent); width: 0%; transition: width .3s ease; z-index: 10; }
+.counter { position: fixed; right: 1.25rem; bottom: 1rem; font-family: var(--font-mono); font-size: .8rem; color: var(--muted); z-index: 10; }
+.nav-hint { position: fixed; left: 1.25rem; bottom: 1rem; font-family: var(--font-mono); font-size: .8rem; color: var(--muted); z-index: 10; opacity: 1; transition: opacity 1s ease; }
+.nav-hint.hidden { opacity: 0; }
+.nav-btn {
+  position: fixed; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--muted); font-size: 1.1rem; cursor: pointer; z-index: 10;
+}
+.nav-btn:hover, .nav-btn:focus-visible { color: var(--ink); border-color: var(--accent); }
+.nav-btn.prev { left: .75rem; }
+.nav-btn.next { right: .75rem; }
+@media (max-width: 720px) { .nav-btn { display: none; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .progress { transition: none !important; }
+}
+
+/* ---------- Print / PDF export (File > Print > Save as PDF) ---------- */
+@media print {
+  body { overflow: visible; background: var(--bg); }
+  .deck { position: static; }
+  .slide {
+    position: relative; inset: auto;
+    opacity: 1 !important; visibility: visible !important; transform: none !important;
+    height: 100vh; page-break-after: always;
+  }
+  .progress, .counter, .nav-hint, .nav-btn { display: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="deck" aria-live="polite">
+
+  <!-- SLIDE 1: title -->
+  <section class="slide">
+    <p class="eyebrow">FORTHEWHEN · St. Louis</p>
+    <h1>Creative that<br>actually moves.</h1>
+    <div class="accent-rule"></div>
+    <p class="muted" style="margin-top:1.5em;">A capabilities overview · 2026</p>
+  </section>
+
+  <!-- SLIDE 2: big statement -->
+  <section class="slide">
+    <h2>Most brands are <strong>ignored</strong>,<br>not disliked.</h2>
+    <p class="muted">We build the version people stop for.</p>
+  </section>
+
+  <!-- SLIDE 3: two columns (who / how) -->
+  <section class="slide">
+    <p class="eyebrow">What we do</p>
+    <div class="columns">
+      <div>
+        <h3>The short version</h3>
+        <p>We turn a brand into something people feel, then give it a system so it holds up everywhere you show up.</p>
+      </div>
+      <div class="card">
+        <h3>Services</h3>
+        <ul>
+          <li>Brand identity & strategy</li>
+          <li>Short-form content & scripts</li>
+          <li>Web & landing systems</li>
+          <li>Campaign creative</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: big stat -->
+  <section class="slide">
+    <div class="big-stat">3.2M</div>
+    <p class="stat-label">organic views across client short-form in the last 12 months</p>
+  </section>
+
+  <!-- SLIDE 5: quote / positioning -->
+  <section class="slide">
+    <blockquote>
+      They didn't make us look bigger. They made us look like <em>us</em>, louder.
+      <footer>Client, DTC brand</footer>
+    </blockquote>
+  </section>
+
+  <!-- SLIDE 6: process columns -->
+  <section class="slide">
+    <p class="eyebrow">How it goes</p>
+    <div class="columns">
+      <div class="card">
+        <h3>1 · Dig</h3>
+        <p>We find the true thing about the brand, the part worth being loud about.</p>
+      </div>
+      <div class="card">
+        <h3>2 · Build</h3>
+        <p>Identity, content, and web that all sound like one voice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: closing / CTA -->
+  <section class="slide">
+    <p class="eyebrow">Let's talk</p>
+    <h2>Bring us the brand<br>everyone scrolls past.</h2>
+    <div class="accent-rule"></div>
+    <p class="muted" style="margin-top:1.4em;">stephonwhite@forthewhen.com · forthewhen.com</p>
+  </section>
+
+</main>
+
+<div class="progress" role="presentation"></div>
+<div class="counter" aria-hidden="true">1 / 1</div>
+<div class="nav-hint">← → to navigate</div>
+<button class="nav-btn prev" aria-label="Previous slide">‹</button>
+<button class="nav-btn next" aria-label="Next slide">›</button>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var progress = document.querySelector('.progress');
+  var counter = document.querySelector('.counter');
+  var hint = document.querySelector('.nav-hint');
+  var i = 0, interacted = false;
+
+  function clamp(n) { return Math.max(0, Math.min(slides.length - 1, n)); }
+
+  function show(n, skipHash) {
+    n = clamp(n);
+    slides.forEach(function (s, idx) {
+      s.classList.toggle('active', idx === n);
+      s.classList.toggle('exit-left', idx < n);
+      s.setAttribute('aria-hidden', idx === n ? 'false' : 'true');
+    });
+    i = n;
+    progress.style.width = (slides.length > 1 ? (n / (slides.length - 1)) * 100 : 100) + '%';
+    counter.textContent = (n + 1) + ' / ' + slides.length;
+    if (!skipHash) history.replaceState(null, '', '#' + (n + 1));
+    if (interacted && hint) hint.classList.add('hidden');
+  }
+
+  function next() { interacted = true; show(i + 1); }
+  function prev() { interacted = true; show(i - 1); }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+  });
+
+  document.querySelector('.nav-btn.next').addEventListener('click', next);
+  document.querySelector('.nav-btn.prev').addEventListener('click', prev);
+
+  var touchX = null;
+  document.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) { dx < 0 ? next() : prev(); }
+    touchX = null;
+  }, { passive: true });
+
+  window.addEventListener('hashchange', function () {
+    var n = parseInt(location.hash.slice(1), 10);
+    if (!isNaN(n)) show(n - 1, true);
+  });
+
+  var start = parseInt(location.hash.slice(1), 10);
+  show(!isNaN(start) ? start - 1 : 0, true);
+  setTimeout(function () { if (hint) hint.classList.add('hidden'); }, 6000);
+})();
+</script>
+</body>
+</html>
